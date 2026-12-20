@@ -65,7 +65,7 @@ jobs:
       - name: commit and push docs
         run: |
           if [[ -n "$(git status --porcelain)" ]]; then
-              git commit -m "update latest and if tag $(EvoAI_VERSION) docs"
+              git commit -m "update latest and if tag ${EvoAI_VERSION} docs"
               git push origin HEAD:gh-pages --force
           else
               echo "There is no need to update as there are no changes"
