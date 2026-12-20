@@ -15,6 +15,37 @@ defaults:
     shell: bash
 
 jobs:
+  docs:
+    name: Documentation sanity check
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install documentation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen graphviz
+          python -m pip install -r docs/requirements.txt
+
+      - name: Build JsonBox
+        run: |
+          git clone https://github.com/cristianglezm/JsonBox.git
+          cmake -S JsonBox -B JsonBox/build -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/JsonBox/install"
+          cmake --build JsonBox/build --parallel 4 --target install --config Release
+
+      - name: Build and verify documentation
+        run: |
+          cmake -S . -B build -DJsonBox_ROOT="$GITHUB_WORKSPACE/JsonBox/install" -DEvoAI_BUILD_DOCS=TRUE
+          cmake --build build --parallel 4 --target docs --config Release
+          test -s build/docs/sphinx/html/index.html
+
   build:
     name: ${{ matrix.platform.name }}-${{ matrix.config.name }}-${{ matrix.type.name }}
     runs-on: ${{ matrix.platform.os }}
