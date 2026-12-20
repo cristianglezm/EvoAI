@@ -20,8 +20,8 @@ case "$PLATFORM" in
         cmake --build . -j 4 -t install --config $BUILD_TYPE
         cd ../..
     ;;
-    "Windows MinGW"*)
-        echo "building dependencies for Windows MinGW*"
+    "Windows UCRT64"*)
+        echo "building dependencies for Windows UCRT64*"
         git clone https://github.com/cristianglezm/JsonBox
         cd JsonBox && mkdir build && cd build
         export JsonBox_ROOT=$(pwd)/install
@@ -134,7 +134,7 @@ case "$PLATFORM" in
       echo "where platforms:"
       echo "    Linux"
       echo "    Windows LLVM"
-      echo "    Windows MinGW"
+      echo "    Windows UCRT64"
       echo "    Windows"
       echo "    Mac"
       echo "    Android"

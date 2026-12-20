@@ -55,7 +55,7 @@ jobs:
       matrix:
         platform:
           - {
-              name: Windows MinGW,
+              name: Windows UCRT64,
               os: windows-2025,
               flags: -GNinja -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DEvoAI_BUILD_TESTS=TRUE,
             }
@@ -169,15 +169,15 @@ jobs:
         if: runner.os == 'Windows' && matrix.platform.name != 'Windows MSVC'
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
             git
             base-devel
-            mingw-w64-x86_64-toolchain
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-clang
+            mingw-w64-ucrt-x86_64-toolchain
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-clang
 
       - name: Setup MSVC Developer Command Prompt
         if: matrix.platform.name == 'Windows MSVC'
@@ -279,7 +279,7 @@ jobs:
             -DEvoAI_PACKAGE_SUFFIX="$EVOAI_PACKAGE_SUFFIX" \
             ..
           cmake --build . --config ${{ matrix.type.name }} -j 4
-          export PATH=$PATH:/mingw64/bin
+          export PATH=$PATH:/ucrt64/bin
           ctest --output-on-failure -C ${{ matrix.type.name }} --repeat until-pass:3
 
       - name: Build and Test (Windows MSVC)
