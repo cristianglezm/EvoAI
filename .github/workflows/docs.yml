@@ -15,10 +15,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup Python 3.12
+      - name: Setup Python 3.13
         uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.13"
 
       - name: install dependencies
         run: |
@@ -47,7 +47,7 @@ jobs:
       - name: update latest docs
         run: |
           source .devops/docs_utils.sh
-          EvoAI_VERSION="v$(parseVersion)"
+          export EvoAI_VERSION="v$(parseVersion)"
           echo "EvoAI_VERSION=$EvoAI_VERSION" >> $GITHUB_ENV
           git fetch && git checkout gh-pages
           git clean -fd -e build
